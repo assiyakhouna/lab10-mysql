@@ -1,0 +1,12 @@
+SELECT * 
+INTO OUTFILE '/var/lib/mysql-files/inscriptions.csv'
+FIELDS TERMINATED BY ',' 
+OPTIONALLY ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+FROM INSCRIPTION;
+CREATE TABLE inscriptions_csv LIKE INSCRIPTION;
+LOAD DATA INFILE '/var/lib/mysql-files/inscriptions.csv'
+  INTO TABLE inscriptions_csv
+  FIELDS TERMINATED BY ',' 
+  OPTIONALLY ENCLOSED BY '"' 
+  LINES TERMINATED BY '\n';
